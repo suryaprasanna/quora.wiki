@@ -35,8 +35,8 @@ POST
 }
 
 Status Codes
-* 200 Success
-* 400 Bad Request
+> 200 Success
+> 400 Bad Request
 
 ```
 ## 2. User Login
