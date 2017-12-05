@@ -485,8 +485,8 @@ POST
     "name" : "Great war started in 1914 and lasted for 3 years!",
     "question_id" : "5a03d857ba9a7a01f2b69c8d"
 }
-
 ```
+
 #### Sample Response
 ```sh
 {
@@ -500,8 +500,12 @@ POST
     },
     "msg": "Successfully saved answer to db"
 }
-
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 2. Edit an Answer
 To edit/modify an existing answer posted you. The request and response for this API are as follows:
 #### URL
@@ -526,8 +530,11 @@ POST
     "success": true,
     "msg": "Updated Succesfully"
 }
-
 ```
+#### Status Codes
+- 200 Success
+- 403 Forbidden
+- 500 Internal Server Error
 
 # Follow/Unfollow APIs
 
@@ -575,8 +582,13 @@ POST
     },
     "msg": "Successfully followed the question."
 }
-
 ```
+
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 2. Follow Topic
 To follow a topic. The request and response for this API are as follows:
 #### URL
@@ -622,6 +634,11 @@ POST
     "msg": "Successfully followed the question."
 }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 3. Follow User
 To follow a user. The request and response for this API are as follows:
 ### URL
@@ -667,6 +684,11 @@ POST
     "msg": "Successfully followed the question."
 }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 4. Unfollow Question
 To unfollow a question. The request and response for this API are as follows:
 #### URL
@@ -712,6 +734,11 @@ POST
     "msg": "Successfully followed the question."
 }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 5. Unfollow Topic
 To unfollow a topic. The request and response for this API are as follows:
 #### URL
@@ -757,6 +784,11 @@ POST
     "msg": "Successfully followed the question."
 }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 6. Unfollow User
 To unfollow a user. The request and response for this API are as follows:
 #### URL
@@ -802,6 +834,10 @@ POST
     "msg": "Successfully followed the question."
 }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
 
 # Comments APIs
 
@@ -822,8 +858,8 @@ POST
     "question_id": "5a1cb4b38b9b2103f6cce1aa",
     "comment" : "do i have to give full name?"
 }
-
 ```
+
 #### Sample Response
 ```sh
 {
@@ -838,8 +874,12 @@ POST
     },
     "msg": "successfully posted comment for question"
  }
-
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
 ## 2. Comment on answer
 To comment on an answer to a question. The request and response for this API are as follows:
 #### URL
@@ -858,7 +898,6 @@ POST
     "answer_id": "5a1cb7ce8b9b2103f6cce1af",
     "comment" : "This is a really good answer."
 }
-
 ```
 #### Sample Response
 ```sh
@@ -875,3 +914,151 @@ POST
     "msg": "successfully posted comment for question"
  }
 ```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
+
+# Topics APIs
+
+## 1. Create a topic
+This api let you create a new topic. The request and response for this API are as follows:
+#### URL
+```sh
+http://localhost:3000/topic/create
+```
+#### Request Type
+```sh
+POST
+```
+#### Sample Request
+```sh
+{
+    "topic" : "History"
+}
+```
+#### Sample Response
+```sh
+{
+	"success": true,
+	"body": {
+		"__v": 0,
+		"topic": "DC Comics",
+		"_id": "5a265dfd078dc07b83aae2da",
+		"created_on": "2017-12-05T08:51:09.189Z",
+		"followers": []
+	},
+	"msg": "Successfully created topic."
+}
+```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
+## 2. Get a Topic
+This api retrieves a single topic from the database. The request and response for this API are as follows:
+#### URL
+```sh
+http://localhost:3000/topic/get?topic_ic=TOPIC_ID
+```
+#### Request Type
+```sh
+GET
+```
+#### Sample Request
+```sh
+http://localhost:3000/topic/get?topic_ic=5a265dfd078dc07b83aae2da
+```
+#### Sample Response
+```sh
+{
+	"success": true,
+	"body": {
+		"_id": "5a265dfd078dc07b83aae2da",
+		"topic": "DC Comics",
+		"__v": 0,
+		"created_on": "2017-12-05T08:51:09.189Z",
+		"followers": []
+	},
+	"msg": "Successfully retrieved topic."
+}
+```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
+
+## 3. Get all Topics
+This api retrieves all the topics present in the database. The request and response for this API are as follows:
+#### URL
+```sh
+http://localhost:3000/topic/all
+```
+#### Request Type
+```sh
+GET
+```
+#### Sample Request
+```sh
+http://localhost:3000/topic/all
+```
+#### Sample Response
+```sh
+{
+	"success": true,
+	"body": [{
+			"_id": "5a1b2653fc2b9c32c37d13ea",
+			"topic": "Marvel",
+			"__v": 0,
+			"created_on": "2017-11-26T20:38:43.867Z",
+			"followers": []
+		},
+		{
+			"_id": "5a1b265cfc2b9c32c37d13eb",
+			"topic": "Greek Mythology",
+			"__v": 1,
+			"created_on": "2017-11-26T20:38:52.950Z",
+			"followers": []
+		},
+		{
+			"_id": "5a1b2662fc2b9c32c37d13ec",
+			"topic": "Norse Mythology",
+			"__v": 0,
+			"created_on": "2017-11-26T20:38:58.288Z",
+			"followers": []
+		},
+		{
+			"_id": "5a1b271cfc2b9c32c37d13ed",
+			"topic": "History",
+			"__v": 28,
+			"created_on": "2017-11-26T20:42:04.446Z",
+			"followers": [{
+				"_id": "5a26467613c4ad63bfbc9880",
+				"name": "prasanna",
+				"email": "prasanna",
+				"username": "prasanna",
+				"password": "$2a$10$AlMEb4QtcWatUl1mZWbC6eorSBldbnKJe3qWnVIXjzkFUTqPOrGqi",
+				"__v": 1,
+				"created_at": "2017-12-05T07:10:46.936Z",
+				"topics": ["5a1b2653fc2b9c32c37d13ea", "5a1b2662fc2b9c32c37d13ec", "5a1b271cfc2b9c32c37d13ed", "5a1b271cfc2b9c32c37d13ed"],
+				"followers": [],
+				"following": []
+			}]
+		},
+		{
+			"_id": "5a1b2725fc2b9c32c37d13ee",
+			"topic": "DC Comics",
+			"__v": 0,
+			"created_on": "2017-11-26T20:42:13.318Z",
+			"followers": []
+		}
+	],
+	"msg": "Successfully retrieved topics."
+}
+```
+#### Status Codes
+- 200 Success
+- 400 Bad Request
+- 500 Internal Server Error
