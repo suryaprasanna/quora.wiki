@@ -33,6 +33,11 @@ POST
       "following":[]
    }
 }
+
+Status Codes
+* 200 Success
+* 400 Bad Request
+
 ```
 ## 2. User Login
 To allow registered user to login. The request and response for this API are as follows:
