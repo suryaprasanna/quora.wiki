@@ -35,8 +35,8 @@ POST
 }
 
 Status Codes:
-#200 Success
-#400 Bad Request
+- 200 Success
+- 400 Bad Request
 
 ```
 ## 2. User Login
@@ -70,10 +70,10 @@ POST
 }
 
 Status Code
-*400 Bad Request
-*403 Forbidden
-*200 Success
-*500 Internal Server Error
+- 400 Bad Request
+- 403 Forbidden
+- 200 Success
+- 500 Internal Server Error
 
 ```
 
