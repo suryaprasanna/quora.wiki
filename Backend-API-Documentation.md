@@ -35,8 +35,8 @@ POST
 }
 
 Status Codes
-> 200 Success
-> 400 Bad Request
+*200 Success
+*400 Bad Request
 
 ```
 ## 2. User Login
@@ -68,6 +68,13 @@ POST
       "email":"prasanna"
    }
 }
+
+Status Code
+*400 Bad Request
+*403 Forbidden
+*200 Success
+*500 Internal Server Error
+
 ```
 
 # Question APIs
