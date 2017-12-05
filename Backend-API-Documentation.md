@@ -34,11 +34,11 @@ POST
    }
 }
 
-Status Codes:
+```
+
+#### Status Codes:
 - 200 Success
 - 400 Bad Request
-
-```
 ## 2. User Login
 To allow registered user to login. The request and response for this API are as follows:
 #### URL
@@ -68,14 +68,13 @@ POST
       "email":"prasanna"
    }
 }
+```
 
-Status Code
+#### Status Code
+- 200 Success
 - 400 Bad Request
 - 403 Forbidden
-- 200 Success
 - 500 Internal Server Error
-
-```
 
 # Question APIs
 
@@ -89,10 +88,7 @@ http://localhost:3000/question/getAll
 ```sh
 GET
 ```
-#### Sample Request
-```sh
 
-```
 #### Sample Response
 ```sh
 {
@@ -214,6 +210,11 @@ GET
     "msg": "Successfully retrieved all questions."
 }
 ```
+#### Status Codes:
+- 200 - Success
+- 500 - Internal Server Error
+
+
 ## 2. Post New Question
 To post a new question . The request and response for this API are as follows:
 #### URL
@@ -228,11 +229,11 @@ POST
 ```sh
 {
   "user_id" : "quorauser",
-  "is_anonymous" : "true", //or false
+  "is_anonymous" : true,
   "name" : "When did the great war start ?"
 }
-
 ```
+
 #### Sample Response
 ```sh
 {
@@ -246,8 +247,12 @@ POST
     },
     "msg": "Successfully saved question to db"
 }
-
 ```
+
+#### Status Code
+- 200 - Success
+- 500 - Internal server Error
+
 ## 3. Edit a Question
 To edit/modify an existing question. The request and response for this API are as follows:
 #### URL
@@ -272,8 +277,193 @@ POST
     "success": true,
     "msg": "Updated Successfully"
 }
-
 ```
+#### Status Code
+- 200 Success
+- 400 Bad Request
+- 403 Forbidden
+- 500 Internal Server Error
+
+## 4. Unanswered Questions
+Gets the list of unanswered questions. The request and response for this API are as follows:
+#### URL
+```sh
+http://localhost:3000/question/getUnanswered
+```
+#### Request Type
+```sh
+GET
+```
+
+#### Sample Response
+```sh
+{
+	"success": true,
+	"body": [{
+			"_id": "5a26076564d7ca2e76f16d8f",
+			"updated_on": "2017-12-05T02:41:41.810Z",
+			"question": "sgdfgsdrgsdf",
+			"is_anonymous": false,
+			"user": {
+				"_id": "5a24ba9c79bdbf1d2e7b4956",
+				"name": "Surya Prasanna",
+				"email": "s",
+				"username": "s",
+				"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+				"__v": 0,
+				"created_at": "2017-12-04T03:01:48.536Z",
+				"topics": [],
+				"followers": [],
+				"following": []
+			},
+			"__v": 0,
+			"created_on": "2017-12-05T02:41:41.810Z",
+			"comments": [],
+			"answers": [],
+			"topics": [],
+			"followers": [{
+				"_id": "5a24ba9c79bdbf1d2e7b4956",
+				"name": "Surya Prasanna",
+				"email": "s",
+				"username": "s",
+				"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+				"__v": 0,
+				"created_at": "2017-12-04T03:01:48.536Z",
+				"topics": [],
+				"followers": [],
+				"following": []
+			}],
+			"is_answered": false
+		},
+		{
+			"_id": "5a26078764d7ca2e76f16d91",
+			"updated_on": "2017-12-05T02:42:15.157Z",
+			"question": "sdsdsdsd",
+			"is_anonymous": false,
+			"user": {
+				"_id": "5a24ba9c79bdbf1d2e7b4956",
+				"name": "Surya Prasanna",
+				"email": "s",
+				"username": "s",
+				"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+				"__v": 0,
+				"created_at": "2017-12-04T03:01:48.536Z",
+				"topics": [],
+				"followers": [],
+				"following": []
+			},
+			"__v": 5,
+			"created_on": "2017-12-05T02:42:15.157Z",
+			"comments": [
+				"5a261ee9f23b3445f19def1e",
+				"5a261f9cf23b3445f19def1f",
+				"5a261febf23b3445f19def20",
+				"5a262017f23b3445f19def21",
+				"5a262145a55ebc471b5a0489"
+			],
+			"answers": [],
+			"topics": [],
+			"followers": [{
+				"_id": "5a24ba9c79bdbf1d2e7b4956",
+				"name": "Surya Prasanna",
+				"email": "s",
+				"username": "s",
+				"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+				"__v": 0,
+				"created_at": "2017-12-04T03:01:48.536Z",
+				"topics": [],
+				"followers": [],
+				"following": []
+			}],
+			"is_answered": false
+		}
+	],
+	"msg": "Successfully retrieved unanswered questions."
+}
+```
+#### Status Code
+- 200 Success
+- 500 Internal Server Error
+
+## 5. Get Question
+This api will get the question information. The request and response for this API are as follows:
+#### URL
+```sh
+http://localhost:3000/question/get?question_id=QID
+```
+#### Request Type
+```sh
+GET
+```
+#### Sample Request
+```sh
+http://localhost:3000/question/get?question_id=5a26078764d7ca2e76f16d91
+```
+#### Sample Response
+```sh
+{
+	"success": true,
+	"body": {
+		"_id": "5a26078764d7ca2e76f16d91",
+		"updated_on": "2017-12-05T02:42:15.157Z",
+		"question": "sdsdsdsd",
+		"is_anonymous": false,
+		"user": {
+			"_id": "5a24ba9c79bdbf1d2e7b4956",
+			"name": "Surya Prasanna",
+			"email": "s",
+			"username": "s",
+			"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+			"__v": 0,
+			"created_at": "2017-12-04T03:01:48.536Z",
+			"topics": [],
+			"followers": [],
+			"following": []
+		},
+		"__v": 5,
+		"created_on": "2017-12-05T02:42:15.157Z",
+		"comments": [{
+			"_id": "5a262145a55ebc471b5a0489",
+			"doc_id": "5a26078764d7ca2e76f16d91",
+			"doc": "questions",
+			"comment": "Ramayan1",
+			"user": {
+				"_id": "5a24ba9c79bdbf1d2e7b4956",
+				"name": "Surya Prasanna",
+				"email": "s",
+				"username": "s",
+				"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+				"__v": 0,
+				"created_at": "2017-12-04T03:01:48.536Z",
+				"topics": [],
+				"followers": [],
+				"following": []
+			},
+			"__v": 0,
+			"created_on": "2017-12-05T04:32:05.585Z"
+		}],
+		"answers": [],
+		"topics": [],
+		"followers": [{
+			"_id": "5a24ba9c79bdbf1d2e7b4956",
+			"name": "Surya Prasanna",
+			"email": "s",
+			"username": "s",
+			"password": "$2a$10$e.SuNE8eMCt9XibF798WpupWe2xQYKHtQvIT0hC9WDCk2IG5z/RB.",
+			"__v": 0,
+			"created_at": "2017-12-04T03:01:48.536Z",
+			"topics": [],
+			"followers": [],
+			"following": []
+		}],
+		"is_answered": false
+	},
+	"msg": "Successfully retrieved question."
+}
+```
+#### Status Code
+- 200 Success
+- 500 Internal Server Error
 
 # Answer APIs
 
